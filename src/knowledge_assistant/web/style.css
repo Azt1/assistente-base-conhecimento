@@ -42,7 +42,6 @@ button:disabled { opacity: .65; cursor: wait; }
 .limit-row select { padding: 7px 9px; border: 1px solid #cfd7ce; border-radius: 7px; background: white; color: inherit; font: inherit; }
 .consent-row { margin-top: 14px; }
 #consent-row[hidden] { display: none; }
-#limit-row[hidden] { display: none; }
 .assistant-answer { padding: 16px 18px; border-left: 3px solid var(--green); border-radius: 0 10px 10px 0; background: #eaf2ec; line-height: 1.65; white-space: pre-line; }
 .results { min-height: 70px; padding: 20px 4px; }
 .results:empty { min-height: 24px; }

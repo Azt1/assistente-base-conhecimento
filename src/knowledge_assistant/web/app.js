@@ -5,6 +5,7 @@ const consentRow = document.querySelector("#consent-row");
 const consent = document.querySelector("#consent");
 const limitRow = document.querySelector("#limit-row");
 const resultLimit = document.querySelector("#result-limit");
+const limitDescription = document.querySelector("#limit-description");
 const submitButton = form.querySelector("button[type=submit]");
 const statusMessage = document.querySelector("#model-status");
 const modes = document.querySelectorAll('input[name="mode"]');
@@ -33,7 +34,7 @@ modes.forEach((mode) => mode.addEventListener("change", () => {
   const wantsChat = selectedMode() === "chat";
   if (!wantsChat) consent.checked = false;
   consentRow.hidden = !wantsChat;
-  limitRow.hidden = wantsChat;
+  limitDescription.textContent = wantsChat ? "Enviar até" : "Mostrar até";
   submitButton.textContent = wantsChat ? "Perguntar à IA" : "Pesquisar";
   if (wantsChat) updateModeStatus();
   else statusMessage.textContent = "";
@@ -74,7 +75,7 @@ form.addEventListener("submit", async (event) => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(useChat
-        ? { pergunta, autoriza_envio: true }
+        ? { pergunta, autoriza_envio: true, limite: Number(resultLimit.value) }
         : { pergunta, limite: Number(resultLimit.value) }),
     });
     const data = await response.json();
