@@ -33,6 +33,7 @@ class SearchQuestion(Question):
 
 class ChatQuestion(Question):
     autoriza_envio: bool = False
+    limite: int = Field(default=3, ge=1, le=3, strict=True)
 
 
 def create_app(provider=None, base=None):
@@ -60,7 +61,7 @@ def create_app(provider=None, base=None):
             raise HTTPException(400, "Autorize o envio da pergunta e dos trechos ao provedor de IA.")
         if not model.configured:
             raise HTTPException(503, "A IA ainda não está configurada. Use a busca local ou configure as variáveis no servidor.")
-        sources = knowledge.search(question.pergunta)
+        sources = knowledge.search(question.pergunta, limit=question.limite)
         if not sources:
             return {"resposta": UNKNOWN, "fontes": [], "encontrou": False}
         if not slots.acquire(blocking=False):
