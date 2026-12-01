@@ -22,7 +22,7 @@ Abra `http://127.0.0.1:8001` para usar a tela ou `http://127.0.0.1:8001/docs` pa
 
 - `GET /api/status`: informa a quantidade de documentos e se a configuração de IA está preenchida. Isso não verifica se a chave é válida.
 - `POST /api/busca`: recebe `{"pergunta": "Qual o prazo de entrega?", "limite": 1}` e retorna documentos relacionados, sem enviar dados a um serviço externo. O limite é opcional e aceita de 1 a 3 documentos.
-- `POST /api/chat`: usa a integração com Gemini. Sem configuração, retorna `503`. O envio exige `autoriza_envio: true`, além da pergunta. A tela pede essa autorização e explica quais dados serão enviados.
+- `POST /api/chat`: usa a integração com Gemini. Sem configuração, retorna `503`. O envio exige `autoriza_envio: true`, além da pergunta. `limite` controla quantos documentos entram no contexto (de 1 a 3; padrão 3). A tela pede autorização e permite escolher esse limite.
 
 Não configure uma chave para testar a busca local. Não envie dados pessoais ou documentos reais nesta demonstração.
 

@@ -30,7 +30,17 @@ Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8001/api/busca" `
 
 ## Consultar com IA
 
-`POST /api/chat` recebe `pergunta` e `autoriza_envio`. Sem autorização, retorna `400`. Sem configuração do provedor, retorna `503`. Esta integração ainda precisa ser validada com uma chamada real ao modelo.
+`POST /api/chat` recebe `pergunta`, `autoriza_envio` e, opcionalmente, `limite`. Sem autorização, retorna `400`. Sem configuração do provedor, retorna `503`. `limite` aceita um inteiro entre 1 e 3 e define quantos documentos podem ser enviados ao modelo; sem o campo, são usados até três. Esta integração ainda precisa ser validada com uma chamada real ao modelo.
+
+Exemplo de corpo:
+
+```json
+{
+  "pergunta": "Qual o prazo de entrega?",
+  "autoriza_envio": true,
+  "limite": 1
+}
+```
 
 O corpo de uma resposta bem-sucedida contém `resposta`, `fontes` e `encontrou`. A aplicação só aceita IDs de fontes enviados ao modelo naquela consulta e remove referências repetidas. Se o modelo citar uma fonte diferente, não citar nenhuma ou indicar falta de informação, o texto é substituído pela orientação de procurar o atendimento humano.
 
