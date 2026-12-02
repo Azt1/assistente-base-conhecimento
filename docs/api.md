@@ -2,7 +2,9 @@
 
 Com o servidor iniciado na porta 8001, abra `http://127.0.0.1:8001` para usar a tela de consulta. A documentação interativa da API fica em `http://127.0.0.1:8001/docs`.
 
-Na tela, os botões de exemplo apenas preenchem a pergunta; é preciso clicar em **Pesquisar** para consultar. A busca local permite escolher de um a três documentos. No modo IA, a tela pede autorização a cada vez que você muda de volta para essa opção. A pergunta e os trechos encontrados são enviados ao Google Gemini quando o provedor está configurado.
+Na tela, os botões de exemplo apenas preenchem a pergunta; é preciso clicar no botão de consulta para enviar. Perguntas devem ter entre 3 e 500 caracteres. O contador mostra o tamanho atual e os resultados anteriores somem quando a pergunta é editada, para não confundir uma resposta antiga com a nova busca. A tela informa quantos documentos encontrou e explica quando nenhum correspondeu.
+
+A busca local e o modo IA permitem selecionar de um a três documentos. No modo IA, a tela pede autorização a cada vez que você muda de volta para essa opção. A pergunta e os trechos encontrados são enviados ao Google Gemini quando o provedor está configurado.
 
 ## Buscar documentos sem IA
 
