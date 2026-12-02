@@ -124,7 +124,9 @@ form.addEventListener("submit", async (event) => {
       results.append(answer);
     }
     const heading = document.createElement("h2");
-    heading.textContent = data.resposta ? "Fontes consultadas" : "Encontrei estas informações";
+    heading.textContent = data.resposta
+      ? `Fontes consultadas (${data.fontes.length})`
+      : `Encontrei ${data.fontes.length} ${data.fontes.length === 1 ? "documento relacionado" : "documentos relacionados"}`;
     results.append(heading);
     for (const source of data.fontes) {
       const card = document.createElement("article");
