@@ -26,6 +26,8 @@ h1 { margin: 0; font-size: clamp(32px, 6vw, 46px); letter-spacing: -.05em; line-
 label { display: block; margin-bottom: 10px; font-size: 14px; font-weight: 650; }
 .search-row { display: flex; gap: 10px; }
 input { flex: 1; min-width: 0; padding: 13px 14px; border: 1px solid #cfd7ce; border-radius: 9px; font: inherit; }
+.field-hint, .field-counter { display: inline-block; margin-top: 7px; color: var(--muted); font-size: 12px; }
+.field-counter { float: right; font-variant-numeric: tabular-nums; }
 input[type="radio"], input[type="checkbox"] { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--green); }
 input:focus { outline: 3px solid #1f6a4726; border-color: var(--green); }
 button { padding: 0 20px; border: 0; border-radius: 9px; color: #fff; background: var(--green); font: inherit; font-weight: 650; cursor: pointer; }

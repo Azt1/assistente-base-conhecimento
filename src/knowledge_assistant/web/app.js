@@ -1,5 +1,6 @@
 const form = document.querySelector("#search-form");
 const questionInput = document.querySelector("#question");
+const questionCounter = document.querySelector("#question-counter");
 const results = document.querySelector("#results");
 const consentRow = document.querySelector("#consent-row");
 const consent = document.querySelector("#consent");
@@ -10,6 +11,10 @@ const submitButton = form.querySelector("button[type=submit]");
 const statusMessage = document.querySelector("#model-status");
 const modes = document.querySelectorAll('input[name="mode"]');
 let modelConfigured = null;
+
+questionInput.addEventListener("input", () => {
+  questionCounter.textContent = `${questionInput.value.length}/500`;
+});
 
 document.querySelectorAll(".suggestion").forEach((button) => {
   button.addEventListener("click", () => {
