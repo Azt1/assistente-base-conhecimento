@@ -18,6 +18,8 @@ questionInput.addEventListener("input", () => {
   questionCounter.textContent = `${questionInput.value.length}/500`;
   results.replaceChildren();
   results.setAttribute("aria-busy", "false");
+  submitButton.disabled = false;
+  submitButton.textContent = selectedMode() === "chat" ? "Perguntar à IA" : "Pesquisar";
 });
 
 document.querySelectorAll(".suggestion").forEach((button) => {
