@@ -11,14 +11,19 @@ const submitButton = form.querySelector("button[type=submit]");
 const statusMessage = document.querySelector("#model-status");
 const modes = document.querySelectorAll('input[name="mode"]');
 let modelConfigured = null;
+let requestVersion = 0;
 
 questionInput.addEventListener("input", () => {
+  requestVersion += 1;
   questionCounter.textContent = `${questionInput.value.length}/500`;
+  results.replaceChildren();
+  results.setAttribute("aria-busy", "false");
 });
 
 document.querySelectorAll(".suggestion").forEach((button) => {
   button.addEventListener("click", () => {
     questionInput.value = button.dataset.question;
+    questionInput.dispatchEvent(new Event("input", { bubbles: true }));
     questionInput.focus();
   });
 });
@@ -61,6 +66,7 @@ form.addEventListener("submit", async (event) => {
   const pergunta = questionInput.value.trim();
   if (pergunta.length < 3) return;
   const useChat = selectedMode() === "chat";
+  const currentRequest = ++requestVersion;
   if (useChat && !consent.checked) {
     statusMessage.textContent = "Marque a autorização antes de enviar a pergunta ao provedor.";
     consent.focus();
@@ -84,6 +90,7 @@ form.addEventListener("submit", async (event) => {
         : { pergunta, limite: Number(resultLimit.value) }),
     });
     const data = await response.json();
+    if (currentRequest !== requestVersion) return;
     results.replaceChildren();
 
     if (!response.ok) {
@@ -125,6 +132,7 @@ form.addEventListener("submit", async (event) => {
       results.append(card);
     }
   } catch (cause) {
+    if (currentRequest !== requestVersion) return;
     results.replaceChildren();
     const error = document.createElement("p");
     error.textContent = cause instanceof TypeError
@@ -132,8 +140,10 @@ form.addEventListener("submit", async (event) => {
       : cause.message;
     results.append(error);
   } finally {
-    results.setAttribute("aria-busy", "false");
-    submitButton.disabled = false;
-    submitButton.textContent = selectedMode() === "chat" ? "Perguntar à IA" : "Pesquisar";
+    if (currentRequest === requestVersion) {
+      results.setAttribute("aria-busy", "false");
+      submitButton.disabled = false;
+      submitButton.textContent = selectedMode() === "chat" ? "Perguntar à IA" : "Pesquisar";
+    }
   }
 });
