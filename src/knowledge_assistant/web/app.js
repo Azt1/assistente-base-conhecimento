@@ -106,9 +106,14 @@ form.addEventListener("submit", async (event) => {
       throw new Error(messages[response.status] || "Não foi possível concluir a consulta.");
     }
     if (data.fontes.length === 0) {
-      const empty = document.createElement("p");
-      empty.textContent = data.resposta || "Não encontrei esse assunto nos documentos disponíveis.";
-      results.append(empty);
+      const emptyState = document.createElement("div");
+      emptyState.className = "empty-state";
+      const heading = document.createElement("h2");
+      const message = document.createElement("p");
+      heading.textContent = "Não encontrei uma fonte para essa pergunta";
+      message.textContent = data.resposta || "Tente perguntar sobre entregas, trocas ou atendimento.";
+      emptyState.append(heading, message);
+      results.append(emptyState);
       return;
     }
 

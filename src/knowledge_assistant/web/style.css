@@ -48,6 +48,9 @@ button:disabled { opacity: .65; cursor: wait; }
 .results { min-height: 70px; padding: 20px 4px; }
 .results:empty { min-height: 24px; }
 .results h2 { margin: 8px 0 14px; font-size: 18px; }
+.empty-state { padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.empty-state h2 { margin: 0 0 7px; font-size: 16px; }
+.empty-state p { margin: 0; color: var(--muted); line-height: 1.55; }
 .source-card { margin: 10px 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
 .source-card h3 { margin: 0 0 9px; font-size: 16px; }
 .source-card p { margin: 0 0 13px; color: #414b43; line-height: 1.65; white-space: pre-line; }
